@@ -35,6 +35,22 @@ Knotly can render your pattern text as 3D models in three modes: **Sketch**, **C
 > [!NOTE]
 > Future updates to **Realistic mode** will allow you to choose from different yarn types, providing a more accurate preview based on the yarn you plan to use.
 
+## Using the viewport gizmo
+
+The **viewport gizmo** is the set of colored axis markers in the lower-right corner of the 3D view. The markers update as you rotate the camera, showing which way the scene’s X, Y, and Z axes point. On smaller screens, the gizmo is found just below the collapsed pattern editor.
+
+Click or tap an axis marker to turn the camera while keeping the same focus point and viewing distance. From an angled view, the labeled and hollow markers on each axis take you to opposite views.
+
+| Axis | Labeled marker | Hollow marker |
+|---|---|---|
+| **X** | Right | Left |
+| **Y** | Top | Bottom |
+| **Z** | Front | Back |
+
+When you’re looking straight along an axis, its two markers overlap at the center of the gizmo. Click or tap the center marker to flip to the opposite view.
+
+The gizmo is visible by default. To hide or show it, open **Render & View options** next to the render mode buttons and toggle **Show gizmo**.
+
 ## Inspecting stitches
 
 To trace a stitch back to its place in the pattern and understand how the pattern maps to the 3D preview, activate **inspection mode** by either *double-clicking* an object or selecting it and pressing <kbd>Space</kbd> or <kbd>Enter</kbd>. Inspection is available in all three render modes above.
