@@ -118,7 +118,9 @@ See [Language Reference](./language-reference.md) for a complete list of all sup
 
 ### Comments
 
-You can add comments using either `#` or `//`. Knotly ignores everything following the comment marker until the end of the line:
+#### Line comments
+
+Use either `#` or `//` to start a line comment. Knotly ignores everything from the marker to the end of that line.
 
 ```
 # Begin with a magic ring
@@ -126,10 +128,27 @@ R1: 6sc  // Work six single crochets into the magic ring
 R2: 6sc2inc  // Increase to twelve by working two stitches into each one from the previous round
 ```
 
-Comments can occupy an entire line or follow an instruction. They are useful for recording notes, reminders, and explanations without affecting the simulation.
+Line comments can occupy an entire line or follow an instruction. They are useful for recording notes, reminders, and explanations without affecting the simulation.
 
 > [!NOTE]
 > A hexadecimal color value such as `col[#000]` is not treated as a comment because the `#` appears within the color command’s square-bracketed parameters and is therefore part of the command.
+
+#### Block comments
+
+Start a block comment with `/*` and close it with `*/`. Knotly ignores everything between the markers. A block comment can span several lines or appear between commands on the same line. Use one for a longer note or to temporarily skip instructions.
+
+```
+R0: mr
+R1: 6sc
+/*
+R2: 6sc
+R3: 6sc
+*/
+R2: 3sc, /* Increase at the side */ sc2inc, 2sc
+R3: 3sc, /* Increase at the side */ 2 sc2inc, 2sc
+```
+
+The first `*/` closes the block. If you leave off the closing marker, Knotly ignores everything from `/*` to the end of the pattern. This lets you check the 3D preview and debug the pattern up to the start of the comment.
 
 ## Round modes & end-of-round controls
 
