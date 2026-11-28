@@ -198,39 +198,44 @@ Branches are secondary stitch paths that extend from a round or row before retur
 
 ### Creating a branch
 
-A branch commonly begins with a chain worked from the current stitch. Because chain stitches do not consume stitches from the parent round, they extend away from the main working path.
+A branch commonly begins with a chain worked from the current stitch. Because chain stitches do not consume stitches from the parent round, they extend away from the main working path. This technique is primarily used to create petals, leaves, fingers, and tentacles within an existing round or row.
 
-Place the `r` command immediately after a chain to reverse the working direction and create a new branch. It must include a positive integer enclosed in square brackets using the format `r[N]`, where the value of `N` specifies how many positions to move in the reversed direction before processing the next instruction. Quantity coefficients are not allowed for the `r` command.
+> [!NOTE]
+> `r[N]` is the shorthand form of `fromhook[N]`. They are interchangeable.
 
-The `r` command almost always used in conjunction with a chain. When working back along a chain, `r[2]` is interpreted as beginning in the second chain from the hook, while `r[3]` begins in the third chain from the hook. A value of `N` greater than 3 is possible but uncommon in practice. This technique is primarily used to work back along a newly created chain, forming branches such as petals, leaves, fingers, and tentacles within an existing round or row.
+Place the `r[N]` or `fromhook[N]` command immediately after a chain to reverse the working direction and create a new branch. It must include a positive integer enclosed in square brackets using the format `r[N]` or `fromhook[N]`, where the value of `N` tells Knotly which chain from hook to work into first. Quantity coefficients are not allowed in both commands.
+
+The `r[N]` and `fromhook[N]` commands are almost always used in conjunction with a chain. When working back along a chain, `r[2]` or `fromhook[2]` is interpreted as beginning in the second chain from the hook, while `r[3]` or `fromhook[3]` begins in the third chain from the hook. A value of `N` greater than 3 is possible but uncommon in practice.
 
 For example, the following sequence creates a chain branch and then works back from it:
 ```
-R1: 10CH, r[2], 9X
+R1: 10CH, fromhook[2], 9X
 ```
 When the branch reaches the parent round from which it originated, Knotly automatically restores the original working direction and moves the current working position back onto the parent round. Instructions that follow can then continue along the parent round.
 
-Unlike `turn`, the `r` command does not complete the current round or row. It changes direction within the same instruction sequence only.
+Unlike `turn`, an `r[N]` / `fromhook[N]` command does not complete the current round or row. It changes direction within the same instruction sequence only.
 
-The *N − 1* chains closest to the hook act as [turning chains](./writing-instructions.md#working-with-turning-chains). In the example above, `r[2]` passes over one chain to provide the height for the first single crochet. That chain counts toward the `R1` stitch total, and you can work into it in `R2`.
+
+The *N − 1* chains closest to the hook act as [turning chains](./writing-instructions.md#working-with-turning-chains). In the example above, `fromhook[2]` passes over one chain to provide the height for the first single crochet. That chain counts toward the `R1` stitch total, and you can work into it in `R2`.
+
 
 > [!NOTE]
-> Use `r[N]` to reverse direction within a branch. The `turn` command completes and turns the current round or row. These two commands serve different purposes and are not interchangeable.
+> Use `r[N]` / `fromhook[N]` to reverse direction within a branch. The `turn` command completes and turns the current round or row. These two commands serve different purposes and are not interchangeable.
 
 > [!TIP]
-> Use **Sketch mode** when working with `sk`, `bk`, or `r`. Its working-direction arrows make complex stitch placement easier to inspect.
+> Use **Sketch mode** when working with `sk`, `bk`, or `fromhook`. Its working-direction arrows make complex stitch placement easier to inspect.
 
 ### Anchoring and repeating branches
 
 A slip stitch (`sl` or `ss`) is usually used to anchor a branch before continuing along the parent round. It is often used in conjunction with a skip command (`sk` or `K`) that helps with moving the working position between branches:
 ```
 // ... Parent round omitted
-R1: 10CH, r[2], 9X, K, SL  // Slip stitch back to the parent round when the branch ends
+R1: 10CH, fromhook[2], 9X, K, SL  // Slip stitch back to the parent round when the branch ends
 ```
 To repeat a branch sequence:
 ```
 R0: 12CH
-R1: 6(10CH, r[2], 9X, K, SL)
+R1: 6(10CH, fromhook[2], 9X, K, SL)
 ```
 Each repeated group creates a chain branch, works back along it, moves to the next attachment point, and anchors the branch with a slip stitch. Keep the complete instructions for one branch inside parentheses when repeating it. This makes the relationship between the chain, reversal, return stitches, and attachment command easier to understand.
 

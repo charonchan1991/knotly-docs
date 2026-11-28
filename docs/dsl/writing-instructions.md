@@ -65,8 +65,8 @@ R1: 3X, W, 2X, V
 
 `R1` works around both sides and ends of the foundation chain. In **Joined rounds** mode, Knotly closes the round automatically, so you can omit the `$sl` [end-of-round command](./fundamentals.md#round-modes-and-end-of-round-controls).
 
-> [!WARNING]
-> Don't use `r[N]` command to create the foundation if you need an oval.
+> [!NOTE]
+> Use chains in `R0` in conjunction with a `turn` for an oval foundation. Use `fromhook[N]` to work back along a chain branch within the same round or row. See [Creating a branch](./shaping.md#creating-a-branch).
 
 ### Begin with existing stitches
 
@@ -231,7 +231,7 @@ R1-R3: 2TCH, 6F, turn  // Make the leading turning chains explicit
 Knotly allows up to five leading turning chains per row or joined round. It reports an error if you specify too few to reach the height of the first stitch.
 
 > [!NOTE]
-> The reversal command `r[N]` will also mark the first *N - 1* chains of a branch as turning chains when you work back along it. These generated `tch` count toward the current round or row, and you can work into them on the next round or row. See [Creating a branch](./shaping.md#creating-a-branch) for details.
+> When you work back along a branch with `r[N]` or `fromhook[N]`, you pass over the *N − 1* chains closest to the hook. These chains can provide height for the first stitch worked into the branch. They count toward the current round or row and can be worked into on the next one. See [Creating a branch](./shaping.md#creating-a-branch).
 
 
 ## Working with colors
