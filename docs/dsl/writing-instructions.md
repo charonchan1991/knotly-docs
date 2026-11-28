@@ -55,13 +55,15 @@ R1: 6(X, V)
 
 A foundation oval in crochet is an elongated, rounded starting ring or base created by working around both sides of a foundation chain. It is commonly used in amigurumi with a wide base, bags & baskets, footwear, and in some garments as well.
 
-To create an oval, begin with a foundation chain and turn the working direction before crocheting around both sides of it:
+Write the foundation chain in `R0` using only the chains you’ll work into, then add `turn`. For example, if a pattern says to chain five and start in the second chain from the hook, enter `4ch`. Knotly handles the extra chain needed for stitch height automatically.
+
 ```
 # Assuming current round mode is set to [Joined rounds]
-R0: 9CH, turn  // Foundation chain
-R1: 8X, W, 7X, V  // '$sl' can be omitted on [Joined rounds] mode
+R0: 4CH, turn  // Foundation chain
+R1: 3X, W, 2X, V
 ```
-In this example, the stitches in `R1` are distributed around both sides and ends of the foundation chain. Because the project is set to use **Joined rounds** mode, Knotly closes the completed `R1` automatically without needing an [end-of-round command](./fundamentals.md#round-modes-and-end-of-round-controls).
+
+`R1` works around both sides and ends of the foundation chain. In **Joined rounds** mode, Knotly closes the round automatically, so you can omit the `$sl` [end-of-round command](./fundamentals.md#round-modes-and-end-of-round-controls).
 
 > [!WARNING]
 > Don't use `r[N]` command to create the foundation if you need an oval.
@@ -200,30 +202,36 @@ Knotly does not automatically adjust the repeated instrunctions to account for i
 
 ## Working with turning chains
 
-Turning chains raise the working yarn to the height of the first stitch in a new row or joined round. Place `tch` or `$ch` **at the beginning** of the instruction line when you want to specify them explicitly. Unlike an ordinary chain, Knotly treats turning chains as height aids only. This means that they are not meant to be worked into, do not count toward the round or row’s stitch total, and therefore cannot be targeted by a [stitch selector](#selecting-stitches).
+Although every `ch` is crocheted the same way, chains can serve different purposes. A regular chain is part of the pattern, while a turning chain (`tch`) at the beginning of a round or row only brings the yarn to the height needed for the next stitch. 
 
-> [!WARNING]
-> Don't use `tch` for chains that are meant to form part of the fabric or a branch. Use ordinary `ch` instead.
+When writing a pattern, please distinguish regular chains from chains used for turning.
 
-Generally speaking, you do not need to specify turning chains in **Joined rounds** mode. In fact, they are discouraged in this mode because they can affect the simulation and make the preview less preferable.
+Place `tch` or `$ch` **at the beginning** of a round or a row when you want to specify turning chains explicitly. Unlike an ordinary chain, Knotly treats turning chains as height aids only. This means that they are not meant to be worked into, do not count toward the round or row’s stitch total, and therefore cannot be targeted by a [stitch selector](#selecting-stitches).
+
+In **Joined rounds** mode, you can usually leave turning chains implicit and let Knotly handle them internally. Specifying them explicitly will bypass round-level optimizations and sometimes make the round less symmetrical.
+
 
 > [!NOTE]
 > Turning chains are not available in **Continuous rounds** mode because those rounds have no turned or joined starting edge.
 
-In **Rows** mode, however, turning chains are encouraged. In fact, Knotly would add the needed turning chains automatically after a turn, based on the height of the first stitch, to achieve the best preview. For example, this flat double-crochet swatch needs no written `tch` commands:
+In **Rows** mode, Knotly automatically adds the turning chains needed for the first stitch after a `turn`. This double crochet swatch starts each row with two turning chains.
+
 ```
 R0: 6CH, turn
 R1-R3: 6F, turn  // Two turning chains will be generated automatically at the beginning
 ```
-If you want make the turning chains explicit, the above example can also be written as:
+
+To show turning chains explicitly, write `tch` or `$ch` **at the beginning** of the instruction line.
+
 ```
 R0: 6CH, turn
-R1: 2TCH, 6F, turn  // Make the leading turning chains explicit if you want
+R1-R3: 2TCH, 6F, turn  // Make the leading turning chains explicit
 ```
-Knotly allows at most five turning chains at the beginning of a round or row. If you choose to specify them, provide enough height for the first stitch. Knotly will report an error otherwise.
+
+Knotly allows up to five leading turning chains per row or joined round. It reports an error if you specify too few to reach the height of the first stitch.
 
 > [!NOTE]
-> The reversal command `r[N]` will also mark the first *N - 1* chains of a branch as turning chains when you work back along it. See [Creating a branch](./shaping.md#creating-a-branch) for details.
+> The reversal command `r[N]` will also mark the first *N - 1* chains of a branch as turning chains when you work back along it. These generated `tch` count toward the current round or row, and you can work into them on the next round or row. See [Creating a branch](./shaping.md#creating-a-branch) for details.
 
 
 ## Working with colors

@@ -212,7 +212,7 @@ When the branch reaches the parent round from which it originated, Knotly automa
 
 Unlike `turn`, the `r` command does not complete the current round or row. It changes direction within the same instruction sequence only.
 
-It is also worth noting that using `r[N]` after a chain automatically generates *N - 1* [turning chain stitches](./writing-instructions.md#working-with-turning-chains). For example, `r[3]` produces two turning chain stitches. These stitches provide the height needed for the first stitch worked back into the chain.
+The *N − 1* chains closest to the hook act as [turning chains](./writing-instructions.md#working-with-turning-chains). In the example above, `r[2]` passes over one chain to provide the height for the first single crochet. That chain counts toward the `R1` stitch total, and you can work into it in `R2`.
 
 > [!NOTE]
 > Use `r[N]` to reverse direction within a branch. The `turn` command completes and turns the current round or row. These two commands serve different purposes and are not interchangeable.
