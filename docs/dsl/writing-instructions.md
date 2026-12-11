@@ -51,11 +51,11 @@ R1: 6(X, V)
 ```
 `R0` cannot be omitted in this case. When no foundation is provided in **Joined rounds** mode, Knotly assumes that the part begins with a magic ring rather than a chain ring.
 
-### Begin with ovals
+### Foundation ovals
 
 A foundation oval in crochet is an elongated, rounded starting ring or base created by working around both sides of a foundation chain. It is commonly used in amigurumi with a wide base, bags & baskets, footwear, and in some garments as well.
 
-The are two ways to construct an oval foundation in Knotly. Both examples below use **Joined rounds** mode. They make the same 10-stitch oval and work 10 single crochets into it on the following round.
+There are two ways to construct an oval foundation in Knotly. Both examples below use **Joined rounds** mode. They make the same 10-stitch foundation oval.
 
 #### Use `turn` command
 
