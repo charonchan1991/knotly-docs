@@ -220,7 +220,7 @@ The *N − 1* chains closest to the hook act as [turning chains](./writing-instr
 
 
 > [!NOTE]
-> In `R0`, `r[N]` or `fromhook[N]` after a chain starts a [foundation oval](./writing-instructions.md#begin-with-ovals). Use `turn` to end an open foundation chain.
+> In `R0`, `r[N]` or `fromhook[N]` after a chain starts a [foundation oval](./writing-instructions.md#foundation-ovals). Use `turn` to end an open foundation chain.
 
 > [!TIP]
 > Use **Sketch mode** when working with `sk`, `bk`, or `fromhook`. Its working-direction arrows make complex stitch placement easier to inspect.

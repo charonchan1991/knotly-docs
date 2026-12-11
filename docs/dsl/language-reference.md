@@ -108,7 +108,7 @@ Use `sk` to leave a gap or move between attachment points. Use `bk` when you nee
 > [!TIP]
 > Use `fromhook[N]` in new patterns for better readability. Existing patterns can still use `r[N]` as an equivalent alias.
 
-The `r[N]` / `fromhook[N]` command is primarily used after a chain to work back along it: `fromhook[2]` begins in the second chain from the hook, while `fromhook[3]` begins in the third. In a part's `R0`, using `fromhook[N]` or `r[N]` after a chain starts a [foundation oval](./writing-instructions.md#begin-with-ovals). For an oval, the *N − 1* chains closest to the hook provide turning height. The line’s final stitch count covers the outer round only.
+The `r[N]` / `fromhook[N]` command is primarily used after a chain to work back along it: `fromhook[2]` begins in the second chain from the hook, while `fromhook[3]` begins in the third. In a part's `R0`, using `fromhook[N]` or `r[N]` after a chain starts a [foundation oval](./writing-instructions.md#foundation-ovals). For an oval, the *N − 1* chains closest to the hook provide turning height. The line’s final stitch count covers the outer round only.
 
 > [!NOTE]
 > Use `turn` to end an open foundation chain in `R0` or to finish a round or row and reverse direction for the next one.

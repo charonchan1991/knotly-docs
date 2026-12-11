@@ -4,7 +4,7 @@ Once you’re familiar with the [fundamentals](./fundamentals.md), you’re read
 
 ## Starting a part
 
-Every part begins with a foundation. In Knotly, the foundation is usually written in `R0` and regular stitching starts in `R1`. A [foundation oval](#begin-with-ovals) can also combine the chain and the first round on one line. Knotly can infer `R0` in some situations, but defining it explicitly makes the construction clearer and gives you greater control over how the part begins.
+Every part begins with a foundation. In Knotly, the foundation is usually written in `R0` and regular stitching starts in `R1`. A [foundation oval](#foundation-ovals) can also combine the chain and the first round on one line. Knotly can infer `R0` in some situations, but defining it explicitly makes the construction clearer and gives you greater control over how the part begins.
 
 ### Magic rings
 
@@ -177,7 +177,7 @@ In `R3`, each group of `(sc, sc2inc)` — or `(X, V)` as in the XVA notation —
 
 You can also write the U.S. sequence as `6(sc, inc)`. Here, `inc` is a complete `sc2inc` stitch operation, so the group has the same consumed and produced counts.
 
-A group without a coefficient is worked once, so you can use parentheses to separate meaningful sections of an instruction. Take the [oval example](#begin-with-ovals) above as an example: the groups distinguish the first side, one end, and the return side with the other end:
+A group without a coefficient is worked once, so you can use parentheses to separate meaningful sections of an instruction. Take the [oval example](#foundation-ovals) above as an example: the groups distinguish the first side, one end, and the return side with the other end:
 ```
 # Assuming the current round mode is set to [Joined rounds]
 R0: 9CH, turn  // Foundation chain
