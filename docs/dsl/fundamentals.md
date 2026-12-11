@@ -71,7 +71,7 @@ The round code is optional in an instruction line but it is highly recommended. 
 > [!WARNING]
 > Changing the round code on an existing line may create duplicate round codes and/or inconsistent references throughout the project, especially if the part is connected to other parts either by sewing or by joining. Proceed with caution when making this change.
 
-Although not recommended, round codes can be duplicated or skipped within a part’s scope. When a round code is duplicated, every line is still executed, but only the first occurrence can be referenced elsewhere. Skipping a round number disrupts the natural numbering sequence and may cause reference issues. Avoid doing so unless you are intentionally continuing the numbering of a parent part when [starting from existing stitches](./writing-instructions.md#begin-with-existing-stitches).
+Although not recommended, round codes can be duplicated or skipped within a part’s scope. When a round code is duplicated, every line is still executed, but only the **last occurrence** can be referenced elsewhere. Skipping a round number disrupts the natural numbering sequence and may cause reference issues. Avoid doing so unless you are intentionally continuing the numbering of a parent part when [starting from existing stitches](./writing-instructions.md#begin-with-existing-stitches).
 
 > [!TIP]
 > You can have Knotly automatically manage all round codes by enabling **Normalize round codes** in the editor panel’s formatter.

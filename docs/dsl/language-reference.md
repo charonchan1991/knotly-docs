@@ -101,17 +101,17 @@ Position-control commands move the current working position without creating a r
 |---|---|---|
 | `K` / `sk`  | Skips the next available root stitch and moves forward one position | 1 → 0 |
 | `bk` | Moves back one position without reversing the working direction | 0 → 0 |
-|  `r[N]` / `fromhook[N]` | Reverses direction along a chain and work in the `N`th chain from the hook | 0 → 0 |
+| `r[N]` / `fromhook[N]` | Reverses direction along a chain and starts in the `N`th chain from the hook | 0 → 0 |
 
 Use `sk` to leave a gap or move between attachment points. Use `bk` when you need to return to an earlier position while continuing in the same direction. See [Position controls](./shaping.md#position-controls).
 
 > [!TIP]
 > Use `fromhook[N]` in new patterns for better readability. Existing patterns can still use `r[N]` as an equivalent alias.
 
-The `r[N]` / `fromhook[N]` command is primarily used after a chain to work back along it: `fromhook[2]` begins in the second chain from the hook, while `fromhook[3]` begins in the third.
+The `r[N]` / `fromhook[N]` command is primarily used after a chain to work back along it: `fromhook[2]` begins in the second chain from the hook, while `fromhook[3]` begins in the third. In a part's `R0`, using `fromhook[N]` or `r[N]` after a chain starts a [foundation oval](./writing-instructions.md#begin-with-ovals). For an oval, the *N − 1* chains closest to the hook provide turning height. The line’s final stitch count covers the outer round only.
 
 > [!NOTE]
-> Use `turn` at the end of an instruction line to finish the current round or row and reverse direction for the next one.
+> Use `turn` to end an open foundation chain in `R0` or to finish a round or row and reverse direction for the next one.
 
 See [Creating a branch](./shaping.md#creating-a-branch) for complete examples.
 

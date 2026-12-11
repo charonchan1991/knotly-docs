@@ -4,7 +4,7 @@ Once you’re familiar with the [fundamentals](./fundamentals.md), you’re read
 
 ## Starting a part
 
-Every part begins with a foundation. In Knotly, the foundation is represented by `R0` while regular stitching begins at `R1`. Knotly can infer `R0` in some situations, but defining it explicitly makes the construction clearer and gives you greater control over how the part begins.
+Every part begins with a foundation. In Knotly, the foundation is usually written in `R0` and regular stitching starts in `R1`. A [foundation oval](#begin-with-ovals) can also combine the chain and the first round on one line. Knotly can infer `R0` in some situations, but defining it explicitly makes the construction clearer and gives you greater control over how the part begins.
 
 ### Magic rings
 
@@ -30,7 +30,7 @@ Defining `R0` explicitly is still recommended when you want the foundation to be
 
 A foundation chain is a series of chain stitches made at the beginning of a crochet project to provide a base for the first row. Use a foundation chain to begin flat pieces or shapes worked around both sides of a chain.
 
-In Knotly, a foundation chain always consists of a series of `ch` stitches followed by an end-of-round `turn` command in `R0`. To create a flat piece, add `turn` after the foundation chain so that the first row is worked back along it:
+To start a flat piece with an open chain, write the `ch` stitches in `R0` and end the line with `turn`. Then work the first row back along the chain.
 ```
 R0: 9CH, turn  // Foundation chain
 R1: 9X, turn  // First row
@@ -55,7 +55,11 @@ R1: 6(X, V)
 
 A foundation oval in crochet is an elongated, rounded starting ring or base created by working around both sides of a foundation chain. It is commonly used in amigurumi with a wide base, bags & baskets, footwear, and in some garments as well.
 
-Write the foundation chain in `R0` using only the chains you’ll work into, then add `turn`. For example, if a pattern says to chain five and start in the second chain from the hook, enter `4ch`. Knotly handles the extra chain needed for stitch height automatically.
+The are two ways to construct an oval foundation in Knotly. Both examples below use **Joined rounds** mode. They make the same 10-stitch oval and work 10 single crochets into it on the following round.
+
+#### Use `turn` command
+
+This is the conventional Knotly method. Each instruction line describes a separate round, so the foundation and the stitches worked into it are explicit. If a pattern says to chain five and start in the second chain from the hook, write the four chains you’ll work into. Knotly automatically supplies the turning chain needed for stitch height.
 
 ```
 # Assuming current round mode is set to [Joined rounds]
@@ -63,10 +67,25 @@ R0: 4CH, turn  // Foundation chain
 R1: 3X, W, 2X, V
 ```
 
-`R1` works around both sides and ends of the foundation chain. In **Joined rounds** mode, Knotly closes the round automatically, so you can omit the `$sl` [end-of-round command](./fundamentals.md#round-modes-and-end-of-round-controls).
+#### Use `fromhook` command
+
+Write all five chains and then `fromhook[2]` to start in the second chain from the hook. Continue around both sides of the chain on the same line. The shorthand `r[2]` works the same way.
+
+This method follows the order in which you crochet the oval in real life. Because the foundation chain and the first round share an instruction line, the boundary between them is less explicit.
+
+```
+# Assuming current round mode is set to [Joined rounds]
+R0: 5CH, fromhook[2], 3X, W, 2X, V
+```
+
+When you start a foundation oval with `fromhook` or `r`, you work into the center chains on the same line. The final stitch count includes only the outer stitches available to the next round.
+
+In this example, the oval stitches are worked into the four center chains, and the chain closest to the hook provides turning height. The `R0` line therefore shows a final count of 10 stitches with all chain stitches being omitted.
+
+In **Joined rounds** mode, Knotly closes the oval automatically, so you can omit the `$sl` [end-of-round command](./fundamentals.md#round-modes-and-end-of-round-controls).
 
 > [!NOTE]
-> Use chains in `R0` in conjunction with a `turn` for an oval foundation. Use `fromhook[N]` to work back along a chain branch within the same round or row. See [Creating a branch](./shaping.md#creating-a-branch).
+> Reserve `fromhook[N]` and `r[N]` in `R0` for foundation ovals. For an [open foundation chain](#foundation-chains), end `R0` with `turn` and work the first row on the following line.
 
 ### Begin with existing stitches
 
